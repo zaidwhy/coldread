@@ -134,6 +134,8 @@ Result of the re-runs (full 504-call sweeps, same settings): qwen differs on 25 
 
 ### 2026-10-06 - step 3b: topic-word masking (written before any masked run)
 
+> **Note, 2026-12-25.** The commit holding this entry (18:35:19) came about six minutes after the first masked run started. The word list predates the results; the timing of the rule cannot be shown. See RESULT.md, step 3b, Timing. The entry is kept as written.
+
 Question left open by step 3: does industry survive when the words that name an industry are removed, or was the result vocabulary? Design fixed here, before data:
 
 - **Mask:** the lexicon in `topicmask.py` (four industry lists, about 150 stems, written before any masked run). ALL four lists are masked in every snippet, whatever the author's label, so masking cannot leak the label. Slices are cut first (identical to the unmasked sweep), then masked words become `[...]` and still count toward the word total. Measured before running: 1.6% of words in the first 1,600 words of the 72 authors are masked.
