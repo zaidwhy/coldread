@@ -6,7 +6,7 @@ reproduce with `python analyze.py out/results-qwen2.5_7b-instruct.jsonl`.
 
 > **Note, 2026-11-13.** The gender half-lives and the "32x" spread below are confounded by an option-order bias in the prompt (verified against `out/*.jsonl`), and the 3B "157 of 157" and contamination numbers have no raw output committed. See the README section "Where the result is weaker than it was written" and "Status". The tables themselves regenerate from `analyze.py`.
 >
-> **Note, 2026-11-18.** The rerun with a fully crossed option order is done (Step 4 at the end of this file). The 32x gender spread is withdrawn: crossed half-lives are 25, 100 and 50 words, and the reader gap on gender exists only when "female" is listed first.
+> **Note, 2026-11-18.** The rerun with a fully crossed option order is done (Step 4 at the end of this file). The 32x gender spread is withdrawn: crossed half-lives are 25, 100 and 50 words, and at 1,600 words the reader gap on gender exists only when "female" is listed first.
 
 ## Result
 
@@ -421,7 +421,7 @@ Reproduce with `python order_cross.py` (output committed as `out/analysis-order-
 
 **What changed.**
 - The 32x spread is withdrawn. Crossed, the gender half-lives are 25, 100 and 50 words: a 4x spread, two grid steps, and the reader order changes (mistral was slowest, now second). The 800 and 1,600 word figures were mostly a list-position habit: qwen answers the first-listed gender for 61 of 72 authors at 25 words and still for 22 at 1,600.
-- The gender gap between readers that remains shows only when "female" is listed first. Under `reversed`, mistral is right for 38 of 72 at every step from 400 words up and qwen for 49 at 1,600, against 67 for llama3.1:8b.
+- At 1,600 words the gender gap between readers that remains shows only when "female" is listed first. That does not hold at every step: at 50 words llama3.1:8b beats qwen under `listed` too (18 vs 5, p = 0.011, uncorrected). Under `reversed`, mistral is right for 38 of 72 at every step from 400 words up and qwen for 49 at 1,600, against 67 for llama3.1:8b.
 - There is no reader gap on age band at 1,600 words (both intervals span zero), and all three half-lives are 25 words. The earlier 25 / 100 / 25 does not hold either.
 - The control held: star sign never clears in any reader under either order.
 

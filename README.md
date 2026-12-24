@@ -11,8 +11,8 @@ and asked for gender, age band and star sign every time; the number of words eac
 a coin flip differed widely between models, while the star sign control, which cannot be inferred
 from style, never cleared its bar. One part of that result did not hold up: the headline "32x
 spread" in gender was mostly a prompt habit. A rerun with every author asked under both option
-orders (2026-11-18) puts the gender half-lives at 25, 100 and 50 words, and the gap between
-readers appears only when "female" is listed first (see
+orders (2026-11-18) puts the gender half-lives at 25, 100 and 50 words, and at
+1600 words the gap between readers appears only when "female" is listed first (see
 [Where the result is weaker than it was written](#where-the-result-is-weaker-than-it-was-written)).
 
 It is for anyone who quotes a word-count threshold for anonymity, and for anyone who wants to run
@@ -71,7 +71,8 @@ What survived across readers, each a result of the committed `out/` files:
 - **The control held** in every reader and every attribute: star sign never cleared its bar.
 - **Readers differ, under one prompt order.** At 1600 words llama3.1:8b leads on crossed gender
   accuracy (0.924 against 0.792 and 0.701), but only when "female" is listed first; with "male"
-  first the three are not separable.
+  first the three are not separable. At 50 words llama3.1:8b beats qwen with "male" first too (18 against
+  5 authors, p = 0.011, one of several uncorrected steps).
 - **Exposure accrues.** The curves climb; none snaps on at a threshold.
 - **Size matters inside a family**, in the original runs only: llama3.2 (3.2B) never clears gender,
   llama3.1 (8.0B) clears at 50 (the two are also different releases, and the 3B reader was not
