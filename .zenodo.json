@@ -44,5 +44,5 @@
   ],
   "publication_type": "report",
   "language": "eng",
-  "notes": "Every commit in the source repository is signed with ed25519 key EFE9 4832 B2B9 80D9 B583 91F2 8FAA BCC1 B1AC 09E5 and shows as Verified on GitHub. The code in the repository is MIT licensed; this deposit, which is the written analysis and the experimental design, is CC BY 4.0 and requires attribution. The Blog Authorship Corpus itself is not redistributed here. ORCID 0009-0003-4313-1510."
+  "notes": "Commits in the source repository from 2026-09-04 on are signed with ed25519 key EFE9 4832 B2B9 80D9 B583 91F2 8FAA BCC1 B1AC 09E5 and show as Verified on GitHub; the first eight (2026-08-23 and 2026-08-24), which include the first gate and the qwen and llama3.1:8b data, are unsigned. The code in the repository is MIT licensed; this deposit, which is the written analysis and the experimental design, is CC BY 4.0 and requires attribution. The Blog Authorship Corpus itself is not redistributed here. ORCID 0009-0003-4313-1510."
 }

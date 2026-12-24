@@ -206,5 +206,5 @@ CC BY 4.0; cite it, do not copy the text:
 
 Metadata in [`CITATION.cff`](CITATION.cff). ORCID
 [0009-0003-4313-1510](https://orcid.org/0009-0003-4313-1510). Commits are signed with ed25519 key
-`EFE9 4832 B2B9 80D9 B583 91F2 8FAA BCC1 B1AC 09E5`; 30 of 38 commits show a valid signature locally
-(`git log --format=%G?`), 8 do not, including the one holding the first gate and qwen data.
+`EFE9 4832 B2B9 80D9 B583 91F2 8FAA BCC1 B1AC 09E5`; the first eight commits (2026-08-23 and
+2026-08-24) are unsigned (`git log --format=%G?`), including the one holding the first gate and qwen data.
