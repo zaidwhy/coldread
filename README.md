@@ -52,7 +52,7 @@ simulated). No paired test between readers is in the study.
 Runs 2026-08-23 to 2026-10-06, all Q4_K_M via Ollama, regenerated 2026-11-13 with `analyze.py`.
 Half-life in words; "never" means it did not clear within 1600.
 
-| Reader (params) | Gender half-life, crossed order | Gender half-life, original (withdrawn) | Gender at 1600, original | Age band half-life | Age at 1600 | Sign (control) | Industry half-life |
+| Reader (params) | Gender half-life, crossed order | Gender half-life, original (withdrawn) | Gender at 1600, original | Age band half-life, original | Age at 1600, original | Sign (control) | Industry half-life |
 |---|---|---|---|---|---|---|---|
 | llama3.1:8b (8.0B) | 25 | 50 | 90.3% | 25 | 59.7% | never | 25 |
 | qwen2.5:7b-instruct (7.6B) | 100 | 800 | 72.2% | 100 | 58.3% | never | 50 |
@@ -60,7 +60,7 @@ Half-life in words; "never" means it did not clear within 1600.
 | llama3.2 (3.2B) | not rerun | never | 61.1% | 100 | 63.9% | never | 200 (27 of 504 unparsed) |
 
 The crossed column asks every author under both option orders (2026-11-18, `RESULT.md` step 4);
-the other columns are the original runs. Full per-step tables with intervals: [`RESULT.md`](RESULT.md). The industry attribute (adults only,
+the other columns are the original runs (crossed, age band clears at 25 words for all three). Full per-step tables with intervals: [`RESULT.md`](RESULT.md). The industry attribute (adults only,
 four industries, a different 72 authors, 25% bar) and its topic-word masking test are in the last
 two sections of `RESULT.md`; masking about 1.6% of words moved the half-life one grid step
 (llama 25 to 50, qwen 50 to 100) and left the plateau within 5 points, which is inside the noise
@@ -87,7 +87,8 @@ What did not survive, kept in the record on purpose:
   "stereotype matching". It is an observation, not a finding.
 - **A shared age ceiling near 60%.** Qwen and llama3.1 sat at 58.3% and 59.7%; mistral reaches
   70.8% at 1600 and is still climbing. Withdrawn.
-- **One ranking of readers.** Mistral is slowest on gender and tied fastest on age band.
+- **One ranking of readers.** In the original runs mistral was slowest on gender and tied fastest on age
+  band. Crossed, qwen is slowest on gender (100 words) and all three clear age band at 25.
 
 ## Where the result is weaker than it was written
 
@@ -185,8 +186,8 @@ mention star-sign or birthday terms also has no committed source text. Treat bot
 
 ## Limits
 
-- 72 authors, so intervals are wide; read a gender half-life as "high hundreds of words or more",
-  and mistral's 1600 as the narrowest pass (46 of 72, lower bound 0.5235).
+- 72 authors, so intervals are wide and each half-life is good to one grid step at best. The narrowest
+  crossed gender passes are at lower bounds 0.514 (qwen at 100 words, mistral at 200) and 0.521 (llama at 25).
 - Readers span 7.2B to 8.0B plus one 3.2B model, one quantisation, Ollama only. Ollama at temperature
   0 and a fixed seed is not fully deterministic here: a full qwen industry re-run changed 25 of 504
   predictions, llama3.1:8b changed 0.

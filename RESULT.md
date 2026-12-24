@@ -214,7 +214,7 @@ run, and the 504 (author, words) cells match the other two runs exactly. 504 cal
 - **The control held in all three.** Star sign never cleared its bar. Mistral's point estimate
   touched 16.7% at 100 words, just above the 15.3% bar, but its lower bound was 0.10; no step in
   any model has an interval above the bar.
-- **Age clears before gender in all three**, and in Mistral by the widest margin (25 words against 1600).
+- **Age clears before gender in all three** (original runs; crossed, llama3.1:8b clears both at 25 words, Step 4), and in Mistral by the widest margin (25 words against 1600).
 - **Reader-dependence is not a size effect.** With size held to one class, family alone moves the
   gender half-life from 50 to 1600 words, a thirty-two-fold spread on identical text. Size may still
   matter (the 3B model could not do the task at all), but it cannot explain a spread this wide among
@@ -225,7 +225,7 @@ run, and the 504 (author, words) cells match the other two runs exactly. 504 cal
 - **The shared age ceiling.** 58.3% and 59.7% looked like a property of the text. Mistral reaches
   70.8% [0.59, 0.80] at 1600 words and is still climbing. The intervals overlap Llama's, so this does
   not prove the ceilings differ, but "age band caps near 60% regardless of the reader" is withdrawn.
-- **One ordering of readers.** Mistral is the slowest reader of gender and tied fastest on age band.
+- **One ordering of readers** (original runs; superseded by Step 4). Mistral is the slowest reader of gender and tied fastest on age band.
   Which model "reads better" depends on the attribute, so no single ranking of readers exists either.
 
 ### On the below-chance zone
