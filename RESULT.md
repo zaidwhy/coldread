@@ -373,7 +373,7 @@ Reproduce with `python analyze.py out/results-industry-masked-<model>.jsonl` (ou
 - *Rule:* nothing shows when its text was written, so it could have been written or changed while those 131 rows were on disk. They cover 19 authors, 18 of them in Education, which is too little to read a half-life or a plateau from. No sign of a change was found, and none can be excluded.
 - *Limits of this evidence:* it rests on file times and one log on the author's machine. Those can be altered, and commit times are set by the author, so they can contradict a claim of order but not prove one.
 
-**Verdict under that rule: case (a) for both readers.** Each masked half-life is exactly twice the unmasked one (no more than 2x), and the plateau stays within 10 points (llama: identical, qwen: 4 to 5 points lower). The star-sign control never clears its 12.5% bar in either run. Case (a) in both families meets the rule's condition for the claim that the listed industry words are not what carries the signal.
+**Verdict under that rule: case (a) for both readers.** Each masked half-life is exactly twice the unmasked one (no more than 2x), and the plateau stays within 10 points (llama: identical, qwen: 4.2 points lower at 1,600 words, 5.6 at the best point). The star-sign control never clears its 12.5% bar in either run. Case (a) in both families meets the rule's condition for the claim that the listed industry words are not what carries the signal.
 
 **What this does and does not show.**
 - Removing about 1.6% of words (the ones that name an industry in the lexicon) delays the half-life by one word-count step and costs qwen a few points of plateau; it does not remove the signal. The industry result is therefore not explained by those listed words alone.

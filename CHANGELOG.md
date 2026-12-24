@@ -31,7 +31,7 @@ Newest first. The four `v1.0.x` tags all landed on 2026-09-05 as the report was 
 
 - Date note: `CITATION.cff` says 2026-10-14 (local date); the GitHub release was published 2026-10-13T19:06:51Z and the Zenodo record 23349608 is dated 2026-10-13. The same release, one day apart by timezone; the cff date is left as is.
 
-- Step 3b, topic-word masking (corrected 2026-12-25: the rule was committed about six minutes after the first masked run started, not before it; see RESULT.md): with the industry-word lexicon masked, llama3.1:8b half-life 25 to 50 words and qwen2.5:7b 50 to 100, plateaus within 5 points, control clean; case (a) of the PLAN.md rule in both families. RESULT.md, `out/results-industry-masked-*.jsonl`, test. Mistral and the 3B reader were not masked.
+- Step 3b, topic-word masking (corrected 2026-12-25: the rule was committed about six minutes after the first masked run started, not before it; see RESULT.md): with the industry-word lexicon masked, llama3.1:8b half-life 25 to 50 words and qwen2.5:7b 50 to 100, plateaus within 6 points (5 before the 2026-12-25 correction), control clean; case (a) of the PLAN.md rule in both families. RESULT.md, `out/results-industry-masked-*.jsonl`, test. Mistral and the 3B reader were not masked.
 
 ## v1.3.0 - 2026-10-06
 

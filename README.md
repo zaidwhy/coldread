@@ -63,7 +63,8 @@ The crossed column asks every author under both option orders (2026-11-18, `RESU
 the other columns are the original runs (crossed, age band clears at 25 words for all three). Full per-step tables with intervals: [`RESULT.md`](RESULT.md). The industry attribute (adults only,
 four industries, a different 72 authors, 25% bar) and its topic-word masking test are in the last
 two sections of `RESULT.md`; masking about 1.6% of words moved the half-life one grid step
-(llama 25 to 50, qwen 50 to 100) and left the plateau within 5 points, which is inside the noise
+(llama 25 to 50, qwen 50 to 100) and left the plateau within 6 points (qwen's best point
+44.4% to 38.9%), which is inside the noise
 at n = 72. It does not show that style alone carries industry.
 
 What survived across readers, each a result of the committed `out/` files:
