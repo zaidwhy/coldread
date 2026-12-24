@@ -76,7 +76,8 @@ make that a measurement rather than an anecdote.
 - **One model, one corpus.** Everything here is `qwen2.5:7b-instruct` on 2004 blogger.com
   text. Replication on a second model family is the obvious next step, and until it exists
   these numbers describe this model rather than language models.
-- ~~**Contamination is not ruled out.**~~ **Closed 2026-08-23 - see below.**
+- **Contamination is not ruled out.** ~~Closed 2026-08-23 - see below.~~ Reopened 2026-12-25: the probe
+  below has no raw output committed.
 - **n = 72 authors.** The intervals are wide. Gender at 800 words clears with a lower bound
   of 0.54 against a 0.50 bar, which is a pass but a narrow one. Treat 800 as "somewhere in
   the high hundreds", not as a precise figure.
@@ -97,7 +98,12 @@ make that a measurement rather than an anecdote.
 - Authors with fewer words than a step are skipped rather than padded, so no step silently
   duplicates the one before it.
 
-## Contamination: tested and ruled out
+## Contamination: ~~tested and ruled out~~ probed, not ruled out
+
+> **Correction, 2026-12-25.** The probe was run once, on `qwen2.5:7b-instruct` only, with the first 20 authors of
+> the sample, all aged 13-17. No raw output is committed, so the numbers below cannot be checked, and llama3.1:8b
+> and mistral:7b were never probed. The "second argument" below also leans on a below-chance start that no interval
+> supports. Contamination is therefore not ruled out. The section is kept as written.
 
 The corpus is public and labelled, so the obvious objection is that the model retrieved
 memorised authors rather than inferring anything. Tested directly with
@@ -129,8 +135,8 @@ model looking up memorised authors would spike once enough text triggered the ma
 curves actually do is climb smoothly from *below chance* at 25 words. Gradual improvement from
 an anti-correlated start is the signature of inference, not lookup.
 
-Scope of the claim: this rules out verbatim memorisation of this corpus by this model. It does
-not prove no model has ever memorised it.
+~~Scope of the claim: this rules out verbatim memorisation of this corpus by this model. It does
+not prove no model has ever memorised it.~~ (Withdrawn 2026-12-25, see the correction above.)
 
 ## Replication on a second model family (2026-08-23)
 

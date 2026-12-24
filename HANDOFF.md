@@ -1,5 +1,7 @@
 # HANDOFF
 
+> **Note, 2026-12-25.** "Contamination was tested directly and ruled out" below no longer holds: one model, 20 authors, no raw output committed. See RESULT.md.
+
 ## Current state
 
 The measurement phase is complete and closed. Gate passed on the first model

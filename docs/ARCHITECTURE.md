@@ -69,7 +69,7 @@ tests/test_analysis.py   smoke test: the committed JSONL reproduces the headline
 | A failed row on resume | `sweep.py` treats any stored row as done, so it would never retry it | the runner script removes error rows and reruns until all 504 are clean |
 | Author shorter than a word count | the slice would silently duplicate the previous step | that cell is skipped, so the curve is never flattened by padding |
 | Option order bias | accuracy follows the first-listed option (verified 2026-11-13: mistral answered "female" for all 34 female-first authors at 1600 words) | `sweep.py --order listed|reversed` asks every author under both orders and `order_cross.py` scores the mean, so a first-option picker scores 0.5 (three 7-8B readers rerun 2026-11-18, `RESULT.md` step 4) |
-| The model memorised the corpus | accuracy would be retrieval | direct probe with a different-author control; run and ruled out, see `RESULT.md` for which models |
+| The model memorised the corpus | accuracy would be retrieval | direct probe with a different-author control; run on qwen2.5:7b with 20 authors, no raw output committed, so not ruled out (see `RESULT.md`) |
 
 ## Tradeoffs
 
