@@ -1,6 +1,6 @@
 # Architecture
 
-System-design note for COLD READ. `README.md` tells the finding, `RESULT.md` is the record of the numbers, `PLAN.md` is the pre-registered design. This file covers how the measurement is built and why.
+System-design note for COLD READ. `README.md` tells the finding, `RESULT.md` is the record of the numbers, `PLAN.md` is the design and its dated change log. This file covers how the measurement is built and why.
 
 ## Problem
 

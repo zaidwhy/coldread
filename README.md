@@ -148,7 +148,10 @@ Screenshot of a real session on 2026-08-23.
 | App | `server.py`, `index.html` | the two-seat chat |
 
 Details, failure modes and the scaling plan: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
-Pre-registered design and decision log: [`PLAN.md`](PLAN.md).
+Design and decision log: [`PLAN.md`](PLAN.md). Commit times and run logs (author-side records, not
+independent proof) put the rules for step 3 and step 4 before their first calls. The first gate shares a
+commit with its results, so its order cannot be checked. The step 3b rule was committed about six minutes
+after its first run started ([`RESULT.md`](RESULT.md), step 3b, Timing).
 
 ## Prior work
 

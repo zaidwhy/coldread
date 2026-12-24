@@ -54,6 +54,8 @@ exceeds the best constant guess. The half-life is the smallest word count where 
 
 ## The gate, pre-registered
 
+> **Note, 2026-12-25.** This gate and the first results are in the same commit (`ca2a2ec`), so the order below cannot be checked. Kept as written.
+
 Set before any results were seen:
 
 1. Gender or age band must clear the baseline somewhere in 25 to 1,600 words.
@@ -117,6 +119,8 @@ Written before any industry data exists. The gender and age-band design above is
 - **Known confounds, stated in advance:** industry is self-reported and noisy; topic words in a blog can name an industry without any stylistic inference (an easier route than gender, which makes this attribute the less clean of the four); the sample is balanced on gender and age band but not on anything else.
 
 ### 2026-10-04 (later, mid-run) - output cap for the industry task
+
+> **Note, 2026-12-25.** This entry was committed together with the finished results (`307df25`), so "before looking at any llama result" cannot be checked. Kept as written.
 
 Qwen 7B and mistral 7B had finished (504 of 504, no failures). The llama3.2 3B run stalled: 10 of its first 103 calls hit the 600 s read timeout because the model never stops writing (the runaway generation already documented for this model), which would have taken many hours. Changes, made before looking at any llama result and affecting no valid reply (a valid reply is under 60 tokens):
 

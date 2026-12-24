@@ -339,7 +339,7 @@ never clears.
 Qwen and mistral ran first with no output cap. The llama 3B run stalled on runaway generations (10
 timeouts of 600 s in its first 103 calls), so `sweep.py --task industry` now sends `num_predict: 200`
 (valid replies are under 60 tokens), the timed-out rows were re-run, and the change was logged in
-`PLAN.md` before any llama result was read.
+`PLAN.md`. That entry was committed together with the results, so its order cannot be checked.
 
 The first version of this note said replies are identical with or without the cap. That was untested and
 wrong. Measured on 24 random calls each, a re-run differs from the original in 5 (qwen) and 2 (mistral)
