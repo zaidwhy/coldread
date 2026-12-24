@@ -353,8 +353,8 @@ settings", not "same output".
 half-life is 25 words again. Qwen: 25 of 504 industry predictions differ, but they
 cancel almost exactly. Hit counts are identical at six of seven word counts (the seventh, 1600 words,
 is 30/72 against 31/72), the half-life is 50 words in both runs and the sign control never clears in
-either. So for qwen the run-to-run noise is about one point per curve (none for llama 8B), small against the 25 to 50 point
-gap between industry accuracy and chance, but a half-life that sits one point above the bar (the 3B
+either. So for qwen the run-to-run noise is about one point per curve (none for llama 8B), small against the 12 to 19 point
+gap between qwen's industry accuracy and the 25% bar from 50 words up (26 points at most for any reader), but a half-life that sits one point above the bar (the 3B
 reader) should not be trusted to the word count.
 
 ## Step 3b: topic-word masking (run 2026-10-06, rule committed during the first masked run)
