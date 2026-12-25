@@ -2,6 +2,16 @@
 
 Newest first. The four `v1.0.x` tags all landed on 2026-09-05 as the report was prepared for its Zenodo deposit. Study work before that is dated from the git history.
 
+## v1.5.1 - 2026-12-26
+
+Text corrections only. No run, table or half-life changed.
+
+### Changed
+- Contamination is no longer called ruled out: the probe covered one model and 20 authors, and its raw output was never committed.
+- The step 3b masking rule was committed about six minutes after the first masked run started, not before it. The qwen plateau drop is up to 5.6 points, not within 5.
+- The "only when female is listed first" gap between readers is limited to 1600 words; at 50 words llama3.1:8b leads qwen with "male" first too (p = 0.011, uncorrected).
+- PLAN.md entries whose order against their results cannot be checked now say so. The first eight commits are unsigned, and the signing statement says that.
+
 ## v1.5.0 - 2026-11-18
 
 ### Changed

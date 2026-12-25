@@ -176,8 +176,8 @@ CI (`.github/workflows/ci.yml`) runs the same on Python 3.12.
 ## Status
 
 Measurement closed at n = 72 authors, four readers, one corpus (self-reported 2004 blog labels).
-Archived as Zenodo v1.5.0 (DOI above, `CITATION.cff` 2026-11-18), which carries the crossed-order
-rerun and the new title. Versions up to v1.4.0 state the withdrawn 32x gender spread.
+Archived on Zenodo (DOI above). v1.5.0 (2026-11-18) carries the crossed-order rerun and the new
+title; v1.5.1 (2026-12-26) corrects the text on contamination and on what was fixed in advance. Versions up to v1.4.0 state the withdrawn 32x gender spread.
 
 Unverified in this repository: the contamination result (+0.0021 mean trigram overlap, gap against
 control, 20 authors, qwen only) has no raw output committed, and `contamination_check.py` could not
