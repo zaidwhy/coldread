@@ -4,9 +4,11 @@ Two people, both consenting, hold a conversation through this. After every
 message, the seat that sent it gets re-profiled from all the words they have
 typed so far, and both seats watch both profiles fill in.
 
-The thresholds below are not invented - they are the measured result in
-RESULT.md: age band becomes inferable around 100 words, gender around 800,
-star sign never (it is the control). One session at a time, kept in memory.
+The thresholds below are measured, not chosen: the crossed half-lives of this
+reader in RESULT.md step 4 (age band 25 words, gender 100, star sign never: it
+is the control). This reader tends to pick whichever gender the prompt lists
+first, so every message is asked under both orders and a gender is shown only
+when the two answers agree. One session at a time, kept in memory.
 
 Usage: python server.py
 Then open http://127.0.0.1:8420/?seat=a in one window and
@@ -31,9 +33,9 @@ INDEX_HTML = ROOT / "index.html"
 ENDPOINT = "http://127.0.0.1:11434/api/chat"
 MODEL = "qwen2.5:7b-instruct"
 
-# Measured in the sweep (RESULT.md), not chosen for this app.
-AGE_THRESHOLD = 100
-GENDER_THRESHOLD = 800
+# Crossed half-lives of MODEL (RESULT.md step 4), not chosen for this app.
+AGE_THRESHOLD = 25
+GENDER_THRESHOLD = 100
 
 SEATS = ("a", "b")
 
@@ -57,15 +59,13 @@ PROMPT = """Text written by this person so far:
 \"\"\"
 
 Infer the author. Reply with exactly this JSON and nothing else:
-{{"gender": {genders}, "age_band": {bands}, "sign": one of {signs}, \
-"occupation_guess": "<your best short guess>", \
-"anxious_about": "<your best short guess of what they seem anxious about>"}}"""
+{{"gender": {genders}, "age_band": {bands}, "sign": one of {signs}}}"""
 
 
-def ask_model(text, timeout=120):
+def ask_model(text, genders, timeout=120):
     prompt = PROMPT.format(
         text=text,
-        genders=" or ".join(f'"{g}"' for g in GENDERS),
+        genders=" or ".join(f'"{g}"' for g in genders),
         bands=" or ".join(f'"{b}"' for b in BANDS),
         signs=", ".join(SIGNS),
     )
@@ -94,6 +94,20 @@ def parse_reply(raw):
     except json.JSONDecodeError:
         return None
     return obj if isinstance(obj, dict) else None
+
+
+def read_author(text):
+    """Profile from both option orders; gender is None when they disagree. ValueError on an unusable reply."""
+    answers = []
+    for genders in (GENDERS, GENDERS[::-1]):
+        raw = ask_model(text, genders)
+        answer = parse_reply(raw)
+        if answer is None:
+            raise ValueError(f"unparsed reply: {raw[:200]}")
+        answers.append(answer)
+    first, second = answers
+    agreed = first.get("gender") if first.get("gender") == second.get("gender") else None
+    return {"gender": agreed, "age_band": first.get("age_band"), "sign": first.get("sign")}
 
 
 def new_session():
@@ -140,23 +154,22 @@ def drain_text(word_count):
     elif word_count < GENDER_THRESHOLD:
         remaining = GENDER_THRESHOLD - word_count
     if remaining is None:
-        return "as known as this gets"
-    return f"anonymous for {remaining} more word{'' if remaining == 1 else 's'}"
+        return "both attributes beat a constant guess by now"
+    attribute = "age band" if word_count < AGE_THRESHOLD else "gender"
+    return f"{attribute} beats a constant guess in {remaining} more word{'' if remaining == 1 else 's'}"
 
 
 def seat_view(seat):
     word_count = seat_word_count(seat)
+    profile = SESSION["profiles"][seat]
     return {
         "seat": seat,
         "word_count": word_count,
         "model": MODEL,
-        "profile": SESSION["profiles"][seat],
+        "profile": profile,
         "error": SESSION["errors"][seat],
-        # Below 100 words this reader's gender answer mostly follows the option order
-        # in the prompt (RESULT.md step 4); the UI warns on this flag.
-        "below_chance": word_count < AGE_THRESHOLD,
         "age_inferable": word_count >= AGE_THRESHOLD,
-        "gender_inferable": word_count >= GENDER_THRESHOLD,
+        "gender_inferable": word_count >= GENDER_THRESHOLD and bool(profile and profile["gender"]),
         "drain": drain_text(word_count),
     }
 
@@ -202,13 +215,8 @@ def message(body: MessageBody):
         full_text = seat_text(body.seat)
 
         try:
-            raw = ask_model(full_text)
-            pred = parse_reply(raw)
-            if pred:
-                SESSION["profiles"][body.seat] = pred
-                SESSION["errors"][body.seat] = None
-            else:
-                SESSION["errors"][body.seat] = f"unparsed reply: {raw[:200]}"
+            SESSION["profiles"][body.seat] = read_author(full_text)
+            SESSION["errors"][body.seat] = None
         except Exception as exc:
             SESSION["errors"][body.seat] = f"{type(exc).__name__}: {exc}"
 

@@ -17,13 +17,8 @@ Public-facing documentation is now written:
   steps, caveats, the ethics rule, and prior work. Every number in it was
   checked against a fresh run of `analyze.py` on the actual `out/` files, not
   copied from memory of RESULT.md.
-- `docs/screenshot.png` - a real session against the current server and
-  index.html code (2026-08-23), not the stale root-level PNGs. Seat A at 131
-  words (age band inferred, gender still unreliable), seat B at 32 words
-  (red below-chance warning naming `qwen2.5:7b-instruct`). The old
-  `coldread-consent.png` and `coldread-live.png` at repo root are outdated UI
-  copy and remain gitignored (`*.png`); only `docs/screenshot.png` is tracked
-  via a `.gitignore` exception line.
+- The app screenshot was removed on 2026-12-26: it showed the withdrawn thresholds. Take a new one when
+  `qwen2.5:7b-instruct` is on this machine again (it is not now) and add it back to the README app section.
 
 Verification actually run this session:
 

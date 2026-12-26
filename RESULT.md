@@ -67,8 +67,8 @@ accrues.
   large-scale profile linkage. Neither sweeps input size.
 
 What is measured here is the interaction the older length work holds fixed and the newer capability
-work does not sweep: the same 72 authors and the same slices read by two different models, where the
-threshold moves by a factor of sixteen (thirty-two with the third family, below). The negative control and the second model family are what
+work does not sweep: the same 72 authors and the same slices read by two different models, where the threshold ~~moves by a factor of sixteen (thirty-two with the third family, below)~~ moves by a factor of four once
+the option order is crossed (withdrawn 2026-11-18, Step 4). The negative control and the second model family are what
 make that a measurement rather than an anecdote.
 
 ## Caveats
@@ -221,10 +221,10 @@ run, and the 504 (author, words) cells match the other two runs exactly. 504 cal
   touched 16.7% at 100 words, just above the 15.3% bar, but its lower bound was 0.10; no step in
   any model has an interval above the bar.
 - **Age clears before gender in all three** (original runs; crossed, llama3.1:8b clears both at 25 words, Step 4), and in Mistral by the widest margin (25 words against 1600).
-- **Reader-dependence is not a size effect.** With size held to one class, family alone moves the
-  gender half-life from 50 to 1600 words, a thirty-two-fold spread on identical text. Size may still
-  matter (the 3B model could not do the task at all), but it cannot explain a spread this wide among
-  models of one size class.
+- ~~**Reader-dependence is not a size effect.** With size held to one class, family alone moves the
+  gender half-life from 50 to 1600 words, a thirty-two-fold spread on identical text.~~ Withdrawn
+  2026-11-18: most of that spread was the order of the answer options. Crossed, the three readers of
+  one size class clear at 25, 100 and 50 words (Step 4).
 
 ### What did not hold
 

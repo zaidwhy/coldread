@@ -76,7 +76,7 @@ tests/test_analysis.py   smoke test: the committed JSONL reproduces the headline
 - **Local models over API models:** free, private and seedable, but only small open models are tested. Larger or closed models are outside the claim.
 - **72 authors:** balanced cells and a one-command rerun, but wide intervals, so a new model landing a few points away is not a disagreement.
 - **Best constant guess as the baseline, not 1 over k:** stricter and honest about class balance, at the cost of gender's bar sitting at 50% exactly.
-- **Hard-coded app thresholds:** the live app uses the measured word counts from one model, which is documented in the app and README but means it names that reader explicitly.
+- **Hard-coded app thresholds:** the live app uses the crossed word counts of one model, which it names. It asks each message under both option orders and withholds gender when they disagree, at the cost of two model calls per message.
 - **Few attributes:** gender, age band and industry only; extending needs an explicit written decision first.
 
 ## Scaling

@@ -2,6 +2,19 @@
 
 Newest first. The four `v1.0.x` tags all landed on 2026-09-05 as the report was prepared for its Zenodo deposit. Study work before that is dated from the git history.
 
+## v1.5.2 - 2026-12-26
+
+No run, table or half-life changed. The app and the text now follow the correction of v1.5.0 everywhere.
+
+### Fixed
+- The live app still used the withdrawn half-lives (100 words for age band, 800 for gender) and asked under one option order. It now uses the crossed ones (25 and 100), asks under both orders, and shows no gender when the two answers differ.
+- The live app asked for an occupation and an anxiety guess, which this repository's own ethics rule forbids. Both are gone.
+- README: the first screen leads with the corrected result; the quickstart installs the requirements, says where the corpus file goes and names `order_cross.py`; the crossed column's interval (a bootstrap over authors) is stated, with the cell that depends on it.
+- RESULT.md: two sentences that still stated the withdrawn spread are struck through where they stand.
+
+### Added
+- `tests/test_server.py`: five tests for the rules above; 40 tests.
+
 ## v1.5.1 - 2026-12-26
 
 Text corrections only. No run, table or half-life changed.

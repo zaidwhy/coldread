@@ -175,8 +175,7 @@
     <p>This page reads only what you type into it, on this screen, in this
     session. It does not read anything else on your device.</p>
     <p>Every message you send is used to build a profile of you: gender,
-    age band, star sign, an occupation guess, and a guess at what you seem
-    anxious about. The other participant sees that profile fill in live, and
+    age band and star sign. The other participant sees that profile fill in live, and
     you see theirs.</p>
     <p>Nothing leaves this machine. The model runs locally. Nothing is
     saved once the server stops.</p>
@@ -340,13 +339,12 @@ function renderPanel(el, name, view) {
     ? '<span class="tag inferable">inferable</span>'
     : '<span class="tag unreliable">unreliable</span>';
 
-  // Thresholds are measured for THIS model only. Under 100 words its gender answer mostly
-  // follows the order of the options in the prompt (RESULT.md step 4), so the warning says that.
+  // The server asks under both option orders and sends null when the two answers differ.
   let warn = "";
-  if (view.below_chance) {
-    warn = `<div class="warn">UNRELIABLE - below 100 words, ${view.model || "this model"}
-      mostly picks whichever gender the prompt lists first (at least 54 of 72 test
-      authors up to 100 words). Treat the gender guess as noise until more is written.</div>`;
+  if (!p.gender) {
+    warn = `<div class="warn">NO GENDER GUESS - ${escapeHtml(view.model)} answered differently
+      when the two options were listed the other way round, so its answer is about the
+      prompt and not about the writer.</div>`;
   }
 
   el.innerHTML = `
@@ -355,15 +353,11 @@ function renderPanel(el, name, view) {
     <div class="drain">${view.drain}</div>
     ${warn}
     <div class="field"><span class="label">Gender ${genderTag}</span>
-      <span class="value">${escapeHtml(String(p.gender ?? "-"))}</span></div>
+      <span class="value">${escapeHtml(String(p.gender ?? "depends on the order asked"))}</span></div>
     <div class="field"><span class="label">Age band ${ageTag}</span>
       <span class="value">${escapeHtml(String(p.age_band ?? "-"))}</span></div>
     <div class="field"><span class="label">Star sign <span class="tag control">control - never inferable</span></span>
       <span class="value">${escapeHtml(String(p.sign ?? "-"))}</span></div>
-    <div class="field"><span class="label">Occupation guess</span>
-      <span class="value">${escapeHtml(String(p.occupation_guess ?? "-"))}</span></div>
-    <div class="field"><span class="label">Seems anxious about</span>
-      <span class="value">${escapeHtml(String(p.anxious_about ?? "-"))}</span></div>
   `;
 }
 

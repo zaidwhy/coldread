@@ -6,13 +6,15 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 "You are identifiable after N words" cannot be finished without naming the model that reads you.
-Four local language models were shown the same 72 bloggers in growing slices (25 to 1600 words)
-and asked for gender, age band and star sign every time; the number of words each needed to beat
-a coin flip differed widely between models, while the star sign control, which cannot be inferred
-from style, never cleared its bar. One part of that result did not hold up: the headline "32x
-spread" in gender was mostly a prompt habit. A rerun with every author asked under both option
-orders (2026-11-18) puts the gender half-lives at 25, 100 and 50 words, and at
-1600 words the gap between readers appears only when "female" is listed first (see
+Local language models were shown the same 72 bloggers in growing slices (25 to 1600 words) and asked
+for gender, age band and star sign every time. With every author asked under both orders of the
+answer options, three readers of one size class first beat a coin flip on gender at 25, 50 and 100
+words, and at 1600 words the gap between them appears only when "female" is listed first. The star
+sign control, which cannot be inferred from style, never cleared its bar. Beating a coin flip is a
+low bar: the slowest reader is right under both orders for 14 of 72 authors at its 100 words.
+
+The first version of this study claimed a 32x spread between readers. That was mostly a prompt habit
+(two readers tended to pick the option listed first) and is withdrawn (see
 [Where the result is weaker than it was written](#where-the-result-is-weaker-than-it-was-written)).
 
 It is for anyone who quotes a word-count threshold for anonymity, and for anyone who wants to run
@@ -22,14 +24,18 @@ Face `tasksource/blog_authorship_corpus`, non-commercial research use) is gitign
 redistributed.
 
 ```
+pip install -r requirements.txt
+python -m pytest -q                             # no model or corpus needed; reads the committed results
+python analyze.py out/results-qwen2.5_7b-instruct.jsonl   # one original run
+python order_cross.py                           # the crossed-order tables
+
+# a new sweep needs the corpus as data/blogtext.csv, and Ollama
 python build_sample.py                          # balanced 72-author sample, seed 1938
 python sweep.py --model qwen2.5:7b-instruct     # 504 calls, resumable, appends to out/
-python analyze.py out/results-qwen2.5_7b-instruct.jsonl
-python -m pytest -q                             # no model needed; reads the committed results
 ```
 
 Raw per-call results for every reader are committed under `out/`, so every table below
-regenerates with `analyze.py` without a model call.
+regenerates without a model call: the crossed column with `order_cross.py`, the rest with `analyze.py`.
 
 ## The measurement
 
@@ -59,7 +65,10 @@ Half-life in words; "never" means it did not clear within 1600.
 | mistral:7b (7.2B) | 50 | 1600 | 63.9% | 25 | 70.8% | never | 50 |
 | llama3.2 (3.2B) | not rerun | never | 61.1% | 100 | 63.9% | never | 200 (27 of 504 unparsed) |
 
-The crossed column asks every author under both option orders (2026-11-18, `RESULT.md` step 4);
+The crossed column asks every author under both option orders (2026-11-18, `RESULT.md` step 4). Two
+answers per author are not independent, so its interval is a bootstrap over authors, as planned in
+`PLAN.md`, and not the Wilson interval above. That choice matters for one cell: treating the crossed
+mean as 72 plain trials under Wilson gives 25, 200 and 50, so qwen's 100 depends on the interval;
 the other columns are the original runs (crossed, age band clears at 25 words for all three). Full per-step tables with intervals: [`RESULT.md`](RESULT.md). The industry attribute (adults only,
 four industries, a different 72 authors, 25% bar) and its topic-word masking test are in the last
 two sections of `RESULT.md`; masking about 1.6% of words moved the half-life one grid step
@@ -132,12 +141,11 @@ Found by an external red-team pass of the public repo (2026-11-10; findings and 
 after each message the sender is re-profiled from everything they have typed, and both seats see both
 profiles fill in. Star sign is always shown, marked as the control. It reads only text a person typed
 into it in that session; the server returns 403 until both seats have consented, and nothing is stored
-when it stops. The app does not infer industry. Its thresholds are the qwen2.5:7b numbers and the
-interface names that model.
-
-![Two-seat COLD READ session: seat A at 131 words with age band inferred and gender still marked unreliable, seat B at 32 words showing the below-chance warning](docs/screenshot.png)
-
-Screenshot of a real session on 2026-08-23.
+when it stops. It infers nothing beyond those three: no industry, occupation, location or mood. Its reader is
+qwen2.5:7b, which tends to pick the option listed first, so the app asks under both orders and shows
+a gender only when the two answers agree. On the committed crossed runs that rule answers for 18 of
+72 authors at 100 words (14 right) and for 50 of 72 at 1600 (46 right); it was chosen after seeing
+those runs. Its word counts, 25 for age band and 100 for gender, are that reader's crossed half-lives.
 
 ## Architecture
 
@@ -168,7 +176,7 @@ the confound above.
 
 ## How it is tested
 
-`python -m pytest -q`: 35 passed (2026-11-18, Windows 11, Python 3.14). The tests check that the
+`python -m pytest -q`: 40 passed (2026-12-26, Windows 11, Python 3.14). The tests check that the
 committed JSONL reproduces the half-lives and tables, that the star sign control never clears, the
 industry and masking results, the OpenRouter provider and the topic mask. They do not call a model.
 CI (`.github/workflows/ci.yml`) runs the same on Python 3.12.
@@ -177,7 +185,7 @@ CI (`.github/workflows/ci.yml`) runs the same on Python 3.12.
 
 Measurement closed at n = 72 authors, four readers, one corpus (self-reported 2004 blog labels).
 Archived on Zenodo (DOI above). v1.5.0 (2026-11-18) carries the crossed-order rerun and the new
-title; v1.5.1 (2026-12-26) corrects the text on contamination and on what was fixed in advance. Versions up to v1.4.0 state the withdrawn 32x gender spread.
+title; v1.5.1 (2026-12-26) corrects the text on contamination and on what was fixed in advance; v1.5.2 (2026-12-26) brings the live app in line with the correction. Versions up to v1.4.0 state the withdrawn 32x gender spread.
 
 Unverified in this repository: the contamination result (+0.0021 mean trigram overlap, gap against
 control, 20 authors, qwen only) has no raw output committed, and `contamination_check.py` could not
